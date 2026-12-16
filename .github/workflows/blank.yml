@@ -1,20 +1,28 @@
 name: Build Mod
 on: [push, workflow_dispatch]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Скачиваем проект
-        uses: actions/checkout@v4
-      - name: Ставим Java 17
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - name: Собираем мод
-        run: chmod +x gradlew && ./gradlew build
-      - name: Сохраняем jar
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: |
+          gradle wrapper --gradle-version 8.8
+          ./gradlew build
+
+      - name: Save result
         uses: actions/upload-artifact@v4
         with:
-          name: Steel-and-Powder-Mod
+          name: Steel-and-Powder
           path: build/libs/*.jar
