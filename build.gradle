@@ -1,0 +1,45 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = '2.0.0'
+group = 'com.steelandpowder'
+archivesBaseName = 'steel_and_powder'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods { steel_and_powder { source sourceSets.main } }
+        }
+        server {
+            workingDirectory project.file('run')
+            mods { steel_and_powder { source sourceSets.main } }
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.2.0"
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'steel_and_powder',
+            'Specification-Vendor': 'steelandpowder',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version
+        ])
+    }
+}
